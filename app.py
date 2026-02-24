@@ -28,7 +28,7 @@ _gc_utils.get_type = _patched_get_type
 import gradio as gr
 
 from api_client import AIAPIClient
-from config import API_BASE_URL, GRADIO_HOST, GRADIO_PORT
+from config import API_BASE_URL, GRADIO_HOST, GRADIO_PORT, GRADIO_ROOT_PATH
 from utils import format_health
 from tabs import remove, faceblur, segment, inpaint, restore
 
@@ -69,4 +69,4 @@ with gr.Blocks(
 
 if __name__ == "__main__":
     logger.info(f"Starting Gradio UI - Backend: {API_BASE_URL}")
-    demo.launch(server_name=GRADIO_HOST, server_port=GRADIO_PORT)
+    demo.launch(server_name=GRADIO_HOST, server_port=GRADIO_PORT, root_path=GRADIO_ROOT_PATH)

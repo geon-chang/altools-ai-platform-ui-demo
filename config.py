@@ -14,3 +14,4 @@ SSL_VERIFY = os.getenv("SSL_VERIFY", "false").lower() == "true"
 # Gradio
 GRADIO_HOST = os.getenv("GRADIO_HOST", "0.0.0.0")
 GRADIO_PORT = int(os.getenv("GRADIO_PORT", "7860"))
+GRADIO_ROOT_PATH = os.getenv("GRADIO_ROOT_PATH", "")

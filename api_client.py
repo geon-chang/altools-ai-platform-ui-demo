@@ -18,7 +18,7 @@ class AIAPIClient:
     """
 
     def __init__(self, base_url: str = API_BASE_URL):
-        self.base_url = base_url.rstrip("/")
+        self.base_url = base_url.rstrip("/") + "/"
         self.client = httpx.Client(
             base_url=self.base_url,
             timeout=REQUEST_TIMEOUT,
@@ -28,7 +28,7 @@ class AIAPIClient:
     def health(self) -> dict:
         """Check backend health status."""
         try:
-            resp = self.client.get("/health")
+            resp = self.client.get("health")
             resp.raise_for_status()
             return resp.json()
         except Exception as e:
@@ -39,7 +39,7 @@ class AIAPIClient:
         """Poll task status until completion or timeout."""
         start = time.time()
         while time.time() - start < POLL_TIMEOUT:
-            resp = self.client.get(f"/api/v1/tasks/{task_id}")
+            resp = self.client.get(f"api/v1/tasks/{task_id}")
             resp.raise_for_status()
             data = resp.json()
             status = data.get("status")
@@ -91,7 +91,7 @@ class AIAPIClient:
         img_bytes = _pil_to_bytes(image)
         files = {"image": ("image.png", img_bytes, "image/png")}
 
-        resp = self._submit_and_get_result("/api/v1/remove", files)
+        resp = self._submit_and_get_result("api/v1/remove", files)
 
         if resp.headers.get("content-type", "").startswith("image/"):
             return Image.open(io.BytesIO(resp.content))
@@ -106,7 +106,7 @@ class AIAPIClient:
         img_bytes = _pil_to_bytes(image)
         files = {"image": ("image.png", img_bytes, "image/png")}
 
-        resp = self._submit_and_get_result("/api/v1/faceblur", files)
+        resp = self._submit_and_get_result("api/v1/faceblur", files)
 
         data = resp.json()
         # Sync mode returns {"status": "Success", "faceDetectionData": [...]}
@@ -123,7 +123,7 @@ class AIAPIClient:
         img_bytes = _pil_to_bytes(image)
         files = {"image": ("image.png", img_bytes, "image/png")}
 
-        resp = self._submit_and_get_result("/api/v1/segment", files)
+        resp = self._submit_and_get_result("api/v1/segment", files)
 
         if resp.headers.get("content-type", "").startswith("image/"):
             return Image.open(io.BytesIO(resp.content))
@@ -141,7 +141,7 @@ class AIAPIClient:
             "mask": ("mask.png", mask_bytes, "image/png"),
         }
 
-        resp = self._submit_and_get_result("/api/v1/inpaint", files)
+        resp = self._submit_and_get_result("api/v1/inpaint", files)
 
         if resp.headers.get("content-type", "").startswith("image/"):
             return Image.open(io.BytesIO(resp.content))
@@ -155,7 +155,7 @@ class AIAPIClient:
         img_bytes = _pil_to_bytes(image)
         files = {"image": ("image.png", img_bytes, "image/png")}
 
-        resp = self._submit_and_get_result("/api/v1/restore", files)
+        resp = self._submit_and_get_result("api/v1/restore", files)
 
         if resp.headers.get("content-type", "").startswith("image/"):
             return Image.open(io.BytesIO(resp.content))
